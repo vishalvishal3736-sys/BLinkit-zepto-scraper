@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>App Transition &amp; Price History</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2b8cee",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        
+        /* Custom spinner animation */
+        @keyframes spin-slow {
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spin-slow 3s linear infinite;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 overflow-hidden">
+<div class="relative flex h-screen w-full flex-col overflow-hidden bg-background-light dark:bg-background-dark">
+<!-- Background Content (Simulating the underlying app state) -->
+<div aria-hidden="true" class="flex-1 overflow-y-auto opacity-20 pointer-events-none blur-sm">
+<!-- Header -->
+<div class="sticky top-0 z-10 flex items-center justify-between border-b border-slate-200 dark:border-slate-800 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur px-4 py-3">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-500">arrow_back</span>
+<h1 class="text-lg font-bold">Search Results</h1>
+</div>
+<span class="material-symbols-outlined text-slate-500">filter_list</span>
+</div>
+<!-- Fake Product List -->
+<div class="p-4 space-y-4">
+<div class="flex gap-4 p-3 rounded-xl bg-white dark:bg-[#1c2127] shadow-sm">
+<div class="w-20 h-20 rounded-lg bg-slate-200 dark:bg-slate-700 flex-shrink-0"></div>
+<div class="flex-1 space-y-2">
+<div class="h-4 w-3/4 bg-slate-200 dark:bg-slate-700 rounded"></div>
+<div class="h-3 w-1/2 bg-slate-200 dark:bg-slate-700 rounded"></div>
+<div class="h-5 w-1/4 bg-slate-200 dark:bg-slate-700 rounded mt-2"></div>
+</div>
+</div>
+<div class="flex gap-4 p-3 rounded-xl bg-white dark:bg-[#1c2127] shadow-sm">
+<div class="w-20 h-20 rounded-lg bg-slate-200 dark:bg-slate-700 flex-shrink-0"></div>
+<div class="flex-1 space-y-2">
+<div class="h-4 w-2/3 bg-slate-200 dark:bg-slate-700 rounded"></div>
+<div class="h-3 w-1/2 bg-slate-200 dark:bg-slate-700 rounded"></div>
+<div class="h-5 w-1/3 bg-slate-200 dark:bg-slate-700 rounded mt-2"></div>
+</div>
+</div>
+<div class="flex gap-4 p-3 rounded-xl bg-white dark:bg-[#1c2127] shadow-sm">
+<div class="w-20 h-20 rounded-lg bg-slate-200 dark:bg-slate-700 flex-shrink-0"></div>
+<div class="flex-1 space-y-2">
+<div class="h-4 w-4/5 bg-slate-200 dark:bg-slate-700 rounded"></div>
+<div class="h-3 w-1/3 bg-slate-200 dark:bg-slate-700 rounded"></div>
+<div class="h-5 w-1/4 bg-slate-200 dark:bg-slate-700 rounded mt-2"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Navigation (Blurred/Inactive) -->
+<div class="border-t border-slate-200 dark:border-[#283039] bg-white dark:bg-[#1c2127] px-4 pb-6 pt-2 opacity-20 pointer-events-none blur-sm">
+<div class="flex justify-between gap-2">
+<div class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-400 dark:text-[#9dabb9]">
+<span class="material-symbols-outlined text-2xl">home</span>
+<span class="text-xs font-medium">Home</span>
+</div>
+<div class="flex flex-1 flex-col items-center justify-end gap-1 text-primary">
+<span class="material-symbols-outlined text-2xl fill-current">search</span>
+<span class="text-xs font-medium">Search</span>
+</div>
+<div class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-400 dark:text-[#9dabb9]">
+<span class="material-symbols-outlined text-2xl">favorite</span>
+<span class="text-xs font-medium">Saved</span>
+</div>
+<div class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-400 dark:text-[#9dabb9]">
+<span class="material-symbols-outlined text-2xl">person</span>
+<span class="text-xs font-medium">Profile</span>
+</div>
+</div>
+</div>
+<!-- Overlay Modal -->
+<div class="absolute inset-0 z-50 flex items-end justify-center sm:items-center p-0 sm:p-4 bg-black/60 backdrop-blur-md">
+<!-- Modal Card -->
+<div class="w-full max-w-md bg-[#111418] dark:bg-[#111418] rounded-t-3xl sm:rounded-2xl border-t sm:border border-[#283039] shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+<!-- Loading Header Section -->
+<div class="flex flex-col items-center justify-center pt-8 pb-6 px-6 text-center space-y-4">
+<!-- Spinner -->
+<div class="relative flex items-center justify-center">
+<div class="h-16 w-16 rounded-full border-4 border-[#283039]"></div>
+<div class="absolute h-16 w-16 rounded-full border-4 border-t-primary border-r-transparent border-b-transparent border-l-transparent animate-spin"></div>
+<!-- Brand Icon inside spinner -->
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-2xl">shopping_cart</span>
+</div>
+</div>
+<div>
+<h2 class="text-white text-xl font-bold leading-tight tracking-tight">Taking you to <span class="text-primary">Zepto</span>...</h2>
+<p class="text-[#9dabb9] text-sm mt-1">Fetching best delivery options</p>
+</div>
+</div>
+<!-- Price History Section -->
+<div class="px-6 pb-6">
+<div class="bg-[#1c2127] rounded-xl p-5 border border-[#283039]">
+<div class="flex justify-between items-start mb-6">
+<div class="flex flex-col gap-1">
+<p class="text-[#9dabb9] text-xs font-medium uppercase tracking-wider">Price History</p>
+<p class="text-white text-lg font-bold">Maggi 2-Minute Noodles</p>
+<p class="text-[#9dabb9] text-sm">420g Pack</p>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-white text-2xl font-bold">₹140</span>
+<div class="flex items-center gap-1 bg-red-500/10 px-2 py-0.5 rounded text-red-500 text-xs font-medium">
+<span class="material-symbols-outlined text-[14px]">trending_down</span>
+<span>-5%</span>
+</div>
+</div>
+</div>
+<!-- Graph Container -->
+<div class="relative h-40 w-full">
+<!-- Graph Grid Lines -->
+<div class="absolute inset-0 flex flex-col justify-between text-[#9dabb9] text-[10px] font-medium pointer-events-none">
+<div class="border-b border-dashed border-[#283039] w-full pb-1">₹160</div>
+<div class="border-b border-dashed border-[#283039] w-full pb-1">₹150</div>
+<div class="border-b border-dashed border-[#283039] w-full pb-1">₹140</div>
+<div class="w-full"></div>
+</div>
+<!-- SVG Line Chart -->
+<svg class="absolute inset-0 w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 100 100">
+<!-- Gradient Definition -->
+<defs>
+<lineargradient id="chartGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#2b8cee" stop-opacity="0.3"></stop>
+<stop offset="100%" stop-color="#2b8cee" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<!-- Area under the line -->
+<path d="M0,70 Q15,70 25,60 T50,55 T75,80 T100,80 V100 H0 Z" fill="url(#chartGradient)"></path>
+<!-- The Line -->
+<path d="M0,70 Q15,70 25,60 T50,55 T75,80 T100,80" fill="none" stroke="#2b8cee" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+<!-- Tooltip / Current Point -->
+<circle cx="100" cy="80" fill="#2b8cee" r="4" stroke="#1c2127" stroke-width="2"></circle>
+</svg>
+</div>
+<!-- X Axis Labels -->
+<div class="flex justify-between mt-2 pt-2 border-t border-[#283039]">
+<p class="text-[#576471] text-[10px] font-medium">30 Days Ago</p>
+<p class="text-[#576471] text-[10px] font-medium">15 Days Ago</p>
+<p class="text-[#9dabb9] text-[10px] font-bold">Today</p>
+</div>
+</div>
+</div>
+<!-- Footer / Actions -->
+<div class="p-4 bg-[#111418] border-t border-[#283039] flex justify-center pb-8 sm:pb-4">
+<button class="group flex items-center justify-center gap-2 h-10 px-6 rounded-full bg-[#1c2127] hover:bg-[#283039] text-[#9dabb9] hover:text-white transition-colors text-sm font-medium border border-[#283039]">
+<span class="material-symbols-outlined text-[18px]">close</span>
+<span>Cancel</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</body></html>
